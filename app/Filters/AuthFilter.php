@@ -8,7 +8,8 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 class AuthFilter implements FilterInterface
 {
-    public function before(RequestInterface $request, $arguments = null) {
+    public function before(RequestInterface $request, $arguments = null)
+    {
         $session = session();
          // ตรวจสอบว่า login หรือยัง
         if (!$session->get('logged_in')) {

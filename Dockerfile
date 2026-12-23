@@ -13,6 +13,7 @@ RUN apt-get update \
         libjpeg62-turbo-dev \
         libonig-dev \
         libpng-dev \
+        libsqlite3-dev \
         libzip-dev \
         unixodbc-dev \
         unzip \

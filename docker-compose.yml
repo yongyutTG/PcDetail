@@ -3,10 +3,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    env_file:
-      - .env
-    environment:
-      CI_ENVIRONMENT: production
+    # All settings (database, CI_ENVIRONMENT, baseURL) come from .env
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - ./docker/php-fpm.conf:/usr/local/etc/php-fpm.d/zz-docker-env.conf:ro
     restart: unless-stopped
 
   nginx:

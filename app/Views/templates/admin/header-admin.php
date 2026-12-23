@@ -54,7 +54,7 @@ if ($row && isset($row->db_date)) {
     <!-- ================= JS ================= -->
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?= @filemtime(FCPATH . 'css/style.css') ?>">
 
     <script src="<?= base_url('js/app.js') ?>"></script>
     <script>

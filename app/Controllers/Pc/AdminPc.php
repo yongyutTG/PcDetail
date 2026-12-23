@@ -5,38 +5,46 @@ use App\Models\Pc\UserModel;
 class AdminPc extends BaseController
 {
     protected $userModel;
-    public function __construct(){
+    public function __construct()
+    {
         $this->userModel = new UserModel();
     }
+
     //หน้า login
-    public function login(){
+    public function login()
+    {
         return view('templates/admin/header-admin')
             . view('pages/Pc/admin/admin');
     }
 
     // ต่ออายุ session
-    public function extendSession(){
+    public function extendSession()
+    {
         $session = session();
         $session->set('last_activity', time());
         return $this->response->setStatusCode(200);
     }
 
     // Logout
-    public function logout(){
+    public function logout()
+    {
         session()->destroy();
         return redirect()->to('login');
     }
 
     // หน้า register
-    public function register(){   
+    public function register(){
+        
         $session = session();
         if (!$session->get('logged_in')) {
             return redirect()->to(base_url('login'));
         }
+
         return view('templates/admin/header-admin')
             . view('pages/Pc/admin/admin');
     }
-    public function attemptRegister(){
+    public function attemptRegister()
+    {
         if (!$this->validate([
             'USER_NAME' => 'required|max_length[100]',
             'EMP_ID' => 'permit_empty|max_length[50]',
@@ -136,4 +144,10 @@ class AdminPc extends BaseController
             'data' => $users
         ]);
     }
+
+
 }
+
+
+
+

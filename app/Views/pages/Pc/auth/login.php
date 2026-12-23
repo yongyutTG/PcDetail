@@ -147,10 +147,13 @@ document.addEventListener("DOMContentLoaded", function() {
                 const data = await res.json();
 
                 if (data.status === "success") {
+
+
                     localStorage.setItem('access_token', data.access_token);
                     localStorage.setItem('refresh_token', data.refresh_token);
-                    // toastr.success(data.message, "สำเร็จ");
-                    //ตรวจสอบว่าเป็น admin ไหม
+                    toastr.success(data.message, "สำเร็จ");
+
+                    // ✅ ตรวจสอบว่าเป็น admin ไหม
                     if (data.is_admin === true) {
 
                         // แสดง popup ให้เลือกหน้า

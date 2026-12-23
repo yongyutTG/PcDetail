@@ -11,6 +11,7 @@ test -f "$COMPOSER_BIN"
 test -f .env
 systemctl cat php8.4-fpm >/dev/null
 sudo nginx -t
+
 git fetch origin main
 # CI supplies the tested revision. Manual runs deploy the fetched main revision.
 DEPLOY_REVISION="${GITHUB_SHA:-origin/main}"
